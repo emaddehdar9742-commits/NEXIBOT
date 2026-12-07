@@ -1,0 +1,12 @@
+راهنمای انتشار نسخه 0.2.0
+
+1) از مخزن GitHub فعلی یک نسخه پشتیبان داشته باشید.
+2) فایل‌های این بسته را جایگزین فایل‌های نسخه قبلی کنید؛ پوشه data را پاک نکنید.
+3) در Render > Environment متغیر ADMIN_PASSWORD را با یک رمز قوی اضافه کنید.
+4) برای ذخیره پایدار، ابتدا supabase/schema.sql را در Supabase اجرا کنید؛ سپس SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY را در Render اضافه کنید.
+5) مقادیر AI_BASE_URL، AI_API_KEY و AI_MODEL فعلی را نگه دارید. مقدار AI_API_KEY همان Gateway Secret است و نباید در فایل‌های عمومی قرار گیرد.
+6) Deploy latest commit را اجرا کنید.
+7) پس از Live شدن، /api/health را باز کنید؛ باید ok:true و version:0.2.0 ببینید.
+8) وارد پنل شوید. اگر ذخیره‌سازی Supabase فعال شده باشد، داشبورد باید «پایدار · Supabase» نشان دهد.
+
+توجه: این بسته را ابتدا در یک شاخه آزمایشی یا Deploy Preview تست کنید؛ فایل‌های فعلی Render به‌صورت خودکار با این ZIP تغییر نمی‌کنند.
