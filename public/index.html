@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>NEXIBOT | دستیار هوشمند</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✦</div><div><b>NEXIBOT</b><small>دستیار هوشمند کسب‌وکار</small></div></div>
+      <nav>
+        <button class="nav active" data-page="overview">◫ <span>نمای کلی</span></button>
+        <button class="nav" data-page="assistant">✧ <span>تنظیم دستیار</span></button>
+        <button class="nav" data-page="connections">⌁ <span>اتصال‌ها</span></button>
+        <button class="nav" data-page="conversations">☷ <span>مکالمات</span></button>
+      </nav>
+      <div class="side-note">نسخه اولیه محلی<br><span>اطلاعات روی همین کامپیوتر ذخیره می‌شود.</span></div>
+    </aside>
+
+    <main>
+      <header><div><small>پنل مدیریت</small><h1 id="page-title">نمای کلی</h1></div><div class="status"><i></i> سرویس محلی</div></header>
+
+      <section id="overview" class="page show">
+        <div class="hero">
+          <div><span class="eyebrow">نسخه اولیه · MVP</span><h2>پاسخگویی هوشمند،<br>از یک پنل واحد.</h2><p>اطلاعات کسب‌وکارت را وارد کن، دستیار را آزمایش کن و اتصال تلگرام را راه بینداز.</p></div>
+          <div class="orb">✧</div>
+        </div>
+        <div class="cards">
+          <article class="metric"><small>وضعیت هوش مصنوعی</small><strong id="ai-state">در حال بررسی</strong><span>با تنظیم کلید API فعال می‌شود</span></article>
+          <article class="metric"><small>اتصال تلگرام</small><strong id="tg-state">در حال بررسی</strong><span>با توکن ربات تلگرام</span></article>
+          <article class="metric"><small>معماری</small><strong>قابل توسعه</strong><span>اتصال‌های مستقل و ماژولار</span></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>آزمایش دستیار</h3><p>قبل از اتصال پیام‌رسان، همین‌جا مکالمه را امتحان کن.</p></div><span class="tag">محیط آزمایشی</span></div>
+          <div id="chat-log" class="chat-log"><div class="bubble bot">سلام! من دستیار آزمایشی شما هستم. چه کمکی از دستم برمی‌آید؟</div></div>
+          <form id="chat-form" class="chat-form"><input id="chat-input" placeholder="پیامت را بنویس..." autocomplete="off"><button>ارسال</button></form>
+        </div>
+      </section>
+
+      <section id="assistant" class="page">
+        <div class="panel">
+          <h3>شخصیت و اطلاعات دستیار</h3><p class="muted">هرچه اطلاعات دقیق‌تری وارد کنی، پاسخ‌ها مرتبط‌تر می‌شوند.</p>
+          <form id="settings-form" class="settings">
+            <label>نام کسب‌وکار<input name="businessName" required></label>
+            <label>نام دستیار<input name="assistantName" required></label>
+            <label>پیام خوشامدگویی<textarea name="welcome" rows="2"></textarea></label>
+            <label>دستورالعمل و لحن پاسخگویی<textarea name="instructions" rows="3"></textarea></label>
+            <label>دانش کسب‌وکار، خدمات، قیمت‌ها و ساعات کاری<textarea name="knowledge" rows="9"></textarea></label>
+            <button class="primary">ذخیره تنظیمات</button><span id="save-msg" class="muted"></span>
+          </form>
+        </div>
+      </section>
+
+      <section id="connections" class="page">
+        <div class="panel"><h3>اتصال پیام‌رسان‌ها</h3><p class="muted">در این نسخه، اتصال واقعی تلگرام آماده است. برای هر پلتفرم دیگر باید دسترسی رسمی و اعتبارنامه همان سرویس فراهم شود.</p>
+          <div class="connection"><div class="app-icon tg">➤</div><div class="connection-info"><b>تلگرام</b><small id="tg-detail">وضعیت: بررسی نشده</small></div><span class="tag green">آداپتور آماده</span></div>
+          <div class="connection"><div class="app-icon wa">◉</div><div class="connection-info"><b>واتساپ بیزینس</b><small>مرحله بعد · نیازمند دسترسی رسمی Meta</small></div><span class="tag">در صف توسعه</span></div>
+          <div class="connection"><div class="app-icon ig">◎</div><div class="connection-info"><b>اینستاگرام</b><small>مرحله بعد · حساب حرفه‌ای و مجوزهای پیام‌رسانی</small></div><span class="tag">در صف توسعه</span></div>
+          <div class="connection"><div class="app-icon rb">ر</div><div class="connection-info"><b>روبیکا و ایتا</b><small>پس از بررسی API رسمی و قابل اتکا</small></div><span class="tag">قابل توسعه</span></div>
+          <div class="tip"><b>برای فعال‌کردن تلگرام:</b><ol><li>در تلگرام به <b>@BotFather</b> پیام بده.</li><li>دستور <code>/newbot</code> را بفرست و مراحل ساخت ربات را انجام بده.</li><li>توکن دریافتی را در فایل <code>.env</code> و مقابل <code>TELEGRAM_BOT_TOKEN</code> قرار بده.</li><li>برنامه را متوقف و دوباره اجرا کن.</li></ol></div>
+        </div>
+      </section>
+
+      <section id="conversations" class="page">
+        <div class="panel"><div class="panel-head"><div><h3>مکالمات ذخیره‌شده</h3><p>تاریخچه محلی مکالمات آزمایشی و تلگرام</p></div><button id="refresh-convos" class="secondary">به‌روزرسانی</button></div><div id="convo-list" class="convo-list">هنوز مکالمه‌ای ثبت نشده است.</div></div>
+      </section>
+      <footer>NEXIBOT MVP · اجرای محلی روی کامپیوتر شخصی</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
